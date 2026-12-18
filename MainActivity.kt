@@ -67,12 +67,18 @@ class MainActivity : AppCompatActivity() {
 
     private fun setupSpinners() {
         val idolNames = db.idols.map { "${it.nameKo} (${it.type} · ${it.primaryStat.labelKo})" }
-        binding.spinnerIdol.adapter = ArrayAdapter(this, android.R.layout.simple_spinner_dropdown_item, idolNames)
+        val idolAdapter = ArrayAdapter(this, R.layout.spinner_item, idolNames).apply {
+            setDropDownViewResource(R.layout.spinner_dropdown_item)
+        }
+        binding.spinnerIdol.adapter = idolAdapter
         val liljaIndex = db.idols.indexOfFirst { it.id == "lilja" }.coerceAtLeast(0)
         binding.spinnerIdol.setSelection(liljaIndex)
 
         val archNames = db.archetypes.map { "${it.plan} - ${it.nameKo}" }
-        binding.spinnerArchetype.adapter = ArrayAdapter(this, android.R.layout.simple_spinner_dropdown_item, archNames)
+        val archAdapter = ArrayAdapter(this, R.layout.spinner_item, archNames).apply {
+            setDropDownViewResource(R.layout.spinner_dropdown_item)
+        }
+        binding.spinnerArchetype.adapter = archAdapter
 
         binding.spinnerIdol.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
             override fun onItemSelected(parent: AdapterView<*>?, view: View?, position: Int, id: Long) {
@@ -139,9 +145,9 @@ class MainActivity : AppCompatActivity() {
         val mode = if (binding.rbDec2026.isChecked) HifMode.DEC_2026_REINFORCEMENT else HifMode.NORMAL
         val idol = db.idols.getOrNull(binding.spinnerIdol.selectedItemPosition) ?: db.idols.first()
         val arch = db.archetypes.getOrNull(binding.spinnerArchetype.selectedItemPosition) ?: db.archetypes.first()
-        val pLv = binding.etPLv.text.toString().toIntOrNull() ?: 60
-        val affection = binding.etAffection.text.toString().toIntOrNull() ?: 20
-        val maxStamina = (binding.etMaxStamina.text.toString().toIntOrNull() ?: 72).coerceIn(40, 120)
+        val pLv = binding.etPLv.text.toString().toIntOrNull() ?: 80
+        val affection = binding.etAffection.text.toString().toIntOrNull() ?: 37
+        val maxStamina = (binding.etMaxStamina.text.toString().toIntOrNull() ?: 40).coerceIn(20, 120)
         val spRate = (binding.etSupportSpRate.text.toString().toIntOrNull() ?: 80).coerceIn(0, 100)
 
         return RunState(
@@ -172,7 +178,7 @@ class MainActivity : AppCompatActivity() {
         val sb = StringBuilder()
         sb.appendLine("[${state.mode.labelKo}] ${deck.idol.nameKo} · ${deck.archetype.nameKo}")
         sb.appendLine("추천 파우치: ${deck.bestPouch}")
-        sb.appendLine("핵심 스킬: ${deck.coreSkills.take(3).joinToString(", ")}")
+        sb.appendLine("핵심 스킬: ${deck.coreSkills.take(4).joinToString(", ")}")
         sb.appendLine("추천 드링크: ${deck.drinkPriorities.take(3).joinToString(", ")}")
         sb.appendLine("추천 서포트: $supportsText")
         sb.appendLine("레슨 골격: ${deck.lessonPlanSummary}")

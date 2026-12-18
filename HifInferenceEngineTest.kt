@@ -23,6 +23,20 @@ class HifInferenceEngineTest {
     }
 
     @Test
+    fun exactRankThresholdsCheck() {
+        assertEquals("S5", HifInferenceEngine.resolveRank(35_000))
+        assertEquals("S4+", HifInferenceEngine.resolveRank(30_000))
+        assertEquals("S4", HifInferenceEngine.resolveRank(26_000))
+        assertEquals("SSS+", HifInferenceEngine.resolveRank(23_000))
+        assertEquals("SSS", HifInferenceEngine.resolveRank(20_000))
+        assertEquals("SS+", HifInferenceEngine.resolveRank(18_000))
+        assertEquals("SS", HifInferenceEngine.resolveRank(16_000))
+        assertEquals("S+", HifInferenceEngine.resolveRank(14_500))
+        assertEquals("S", HifInferenceEngine.resolveRank(13_000))
+        assertEquals("A+ 이하", HifInferenceEngine.resolveRank(12_999))
+    }
+
+    @Test
     fun counselingDiscountMultiplicativeFloorCheck() {
         // 140 * 0.7 (HIF 30%) * 0.7 (SALE 30%) * 0.5 (Pouch 50%) = 34.3 -> 34
         val saleDrink = HifInferenceEngine.calculateDiscountedPrice(
@@ -47,6 +61,8 @@ class HifInferenceEngineTest {
     fun postExamStaminaRecoveryBonusCheck() {
         // maxStamina = 72 -> floor(72 * 0.5) = 36 -> floor(36 * 1.15) = floor(41.4) = 41
         assertEquals(41, HifInferenceEngine.postExamStaminaRecovery(72))
+        // maxStamina = 40 -> floor(40 * 0.5) = 20 -> floor(20 * 1.15) = 23
+        assertEquals(23, HifInferenceEngine.postExamStaminaRecovery(40))
     }
 
     @Test

@@ -3,7 +3,12 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/bg_dark"
-    android:padding="16dp">
+    android:clipToPadding="false"
+    android:fitsSystemWindows="true"
+    android:paddingStart="16dp"
+    android:paddingTop="20dp"
+    android:paddingEnd="16dp"
+    android:paddingBottom="24dp">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -13,6 +18,7 @@
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
             android:text="학마스 H.I.F 실시간 오버레이"
             android:textColor="@color/accent"
             android:textSize="22sp"
@@ -32,7 +38,8 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
             android:text="H.I.F 모드 선택"
-            android:textColor="@color/text_primary"
+            android:textColor="#E2E8F0"
+            android:textSize="13sp"
             android:textStyle="bold" />
 
         <RadioGroup
@@ -49,7 +56,7 @@
                 android:layout_weight="1"
                 android:checked="true"
                 android:text="일반 H.I.F"
-                android:textColor="@color/text_primary" />
+                android:textColor="#F8FAFC" />
 
             <RadioButton
                 android:id="@+id/rbDec2026"
@@ -64,9 +71,10 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
+            android:layout_marginTop="14dp"
             android:text="아이돌 (13명)"
-            android:textColor="@color/text_primary"
+            android:textColor="#E2E8F0"
+            android:textSize="13sp"
             android:textStyle="bold" />
 
         <Spinner
@@ -74,15 +82,17 @@
             android:layout_width="match_parent"
             android:layout_height="48dp"
             android:layout_marginTop="4dp"
-            android:backgroundTint="@color/accent" />
+            android:backgroundTint="@color/accent"
+            android:popupBackground="#1E293B" />
 
         <!-- Archetype / Plan Selector -->
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
+            android:layout_marginTop="14dp"
             android:text="플랜 / 아키타입"
-            android:textColor="@color/text_primary"
+            android:textColor="#E2E8F0"
+            android:textSize="13sp"
             android:textStyle="bold" />
 
         <Spinner
@@ -90,77 +100,145 @@
             android:layout_width="match_parent"
             android:layout_height="48dp"
             android:layout_marginTop="4dp"
-            android:backgroundTint="@color/accent" />
+            android:backgroundTint="@color/accent"
+            android:popupBackground="#1E293B" />
 
-        <!-- Numeric inputs row -->
+        <!-- Labeled Numeric Inputs Row 1 -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:orientation="horizontal">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="PLv"
+                    android:textColor="#E2E8F0"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+
+                <EditText
+                    android:id="@+id/etPLv"
+                    android:layout_width="match_parent"
+                    android:layout_height="44dp"
+                    android:layout_marginTop="2dp"
+                    android:background="#1E293B"
+                    android:inputType="number"
+                    android:paddingHorizontal="10dp"
+                    android:text="80"
+                    android:textColor="#F8FAFC"
+                    android:textColorHint="#94A3B8" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="친애도"
+                    android:textColor="#E2E8F0"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+
+                <EditText
+                    android:id="@+id/etAffection"
+                    android:layout_width="match_parent"
+                    android:layout_height="44dp"
+                    android:layout_marginTop="2dp"
+                    android:background="#1E293B"
+                    android:inputType="number"
+                    android:paddingHorizontal="10dp"
+                    android:text="37"
+                    android:textColor="#F8FAFC"
+                    android:textColorHint="#94A3B8" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="최대 체력"
+                    android:textColor="#E2E8F0"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+
+                <EditText
+                    android:id="@+id/etMaxStamina"
+                    android:layout_width="match_parent"
+                    android:layout_height="44dp"
+                    android:layout_marginTop="2dp"
+                    android:background="#1E293B"
+                    android:inputType="number"
+                    android:paddingHorizontal="10dp"
+                    android:text="40"
+                    android:textColor="#F8FAFC"
+                    android:textColorHint="#94A3B8" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Labeled Numeric Inputs Row 2 -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
+            android:gravity="bottom"
             android:orientation="horizontal">
 
-            <EditText
-                android:id="@+id/etPLv"
+            <LinearLayout
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:hint="PLv (60)"
-                android:inputType="number"
-                android:text="60"
-                android:textColor="@color/text_primary"
-                android:textColorHint="@color/text_secondary" />
+                android:layout_weight="1.25"
+                android:orientation="vertical">
 
-            <EditText
-                android:id="@+id/etAffection"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="8dp"
-                android:layout_weight="1"
-                android:hint="친애도 (20)"
-                android:inputType="number"
-                android:text="20"
-                android:textColor="@color/text_primary"
-                android:textColorHint="@color/text_secondary" />
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="서포카 SP 발생률 합계 (%, 보너스 제외)"
+                    android:textColor="#E2E8F0"
+                    android:textSize="11sp"
+                    android:textStyle="bold" />
 
-            <EditText
-                android:id="@+id/etMaxStamina"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="8dp"
-                android:layout_weight="1"
-                android:hint="최대체력 (72)"
-                android:inputType="number"
-                android:text="72"
-                android:textColor="@color/text_primary"
-                android:textColorHint="@color/text_secondary" />
-        </LinearLayout>
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:orientation="horizontal">
-
-            <EditText
-                android:id="@+id/etSupportSpRate"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:hint="서포트 SP율% (80)"
-                android:inputType="number"
-                android:text="80"
-                android:textColor="@color/text_primary"
-                android:textColorHint="@color/text_secondary" />
+                <EditText
+                    android:id="@+id/etSupportSpRate"
+                    android:layout_width="match_parent"
+                    android:layout_height="44dp"
+                    android:layout_marginTop="2dp"
+                    android:background="#1E293B"
+                    android:inputType="number"
+                    android:paddingHorizontal="10dp"
+                    android:text="80"
+                    android:textColor="#F8FAFC"
+                    android:textColorHint="#94A3B8" />
+            </LinearLayout>
 
             <CheckBox
                 android:id="@+id/cbPouchDiscount"
                 android:layout_width="0dp"
-                android:layout_height="wrap_content"
+                android:layout_height="44dp"
                 android:layout_marginStart="8dp"
-                android:layout_weight="1.3"
+                android:layout_weight="1"
                 android:checked="true"
                 android:text="파우치 드링크 50% 할인"
-                android:textColor="@color/text_primary" />
+                android:textColor="#F8FAFC"
+                android:textSize="11sp" />
         </LinearLayout>
 
         <!-- Deck Summary Preview -->
@@ -168,12 +246,12 @@
             android:id="@+id/tvDeckPreview"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="14dp"
+            android:layout_marginTop="16dp"
             android:background="@drawable/bg_overlay_card"
             android:lineSpacingExtra="3dp"
             android:padding="12dp"
             android:text="덱 추론 결과가 여기에 표시됩니다."
-            android:textColor="@color/text_primary"
+            android:textColor="#F8FAFC"
             android:textSize="13sp" />
 
         <!-- Action Buttons -->
@@ -184,7 +262,7 @@
             android:layout_marginTop="16dp"
             android:backgroundTint="@color/badge_info"
             android:text="1. 다른 앱 위에 표시 권한 허용"
-            android:textColor="@color/text_primary" />
+            android:textColor="#F8FAFC" />
 
         <Button
             android:id="@+id/btnStartManualOverlay"
@@ -193,7 +271,7 @@
             android:layout_marginTop="8dp"
             android:backgroundTint="@color/primary"
             android:text="2. 오버레이 시작 (원탭 수동 조작)"
-            android:textColor="@color/text_primary" />
+            android:textColor="#F8FAFC" />
 
         <Button
             android:id="@+id/btnStartOcrOverlay"
@@ -212,7 +290,7 @@
             android:layout_marginTop="8dp"
             android:backgroundTint="#334155"
             android:text="오버레이 종료"
-            android:textColor="@color/text_primary" />
+            android:textColor="#F8FAFC" />
 
     </LinearLayout>
 </ScrollView>

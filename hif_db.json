@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "2026.12.1",
+  "schemaVersion": "2026.12.2",
   "modeConfigs": {
     "NORMAL": {
       "id": "NORMAL",
@@ -120,7 +120,7 @@
       "secondaryStat": "Vi",
       "defaultArchetypeId": "logic_motivation",
       "altArchetypeIds": ["anomaly_power", "logic_impression"],
-      "topPIdols": ["백선", "极光", "백은의 날개"],
+      "topPIdols": ["백선", "극광", "백은의 날개"],
       "uniqueMechanic": "2026년 12월 강화월간 핵심 대상. 의욕 누적과 방어-어필 전환으로 S5(35,001+) 고점 달성 가능",
       "primasteraLegendNote": "강화월간에서는 의욕 기반 프라이마스테라 레전드 스킬 및 배율 보정이 최우선",
       "bestPouch": "꽃 모자(노랑)",
@@ -203,9 +203,9 @@
       "topPIdols": ["The Rolling Riceball", "전력 질주", "불타는 투지"],
       "uniqueMechanic": "전력 게이지 급속 충전 및 폭발적 피니시 턴 설계에 특화",
       "primasteraLegendNote": "전력 유지 및 재사용 불가 고배율 레전드 스킬과 시너지 최상",
-      "bestPouch": "메달 모자(노랑)",
-      "altPouch": "꽃 로봇(노랑)",
-      "trapWarning": "강기/전력 전환 타이밍을 놓치면 R2 150만 문턱에서 멈추므로 지침 체크 필수"
+      "bestPouch": "날개 로봇(노랑)",
+      "altPouch": "메달 모자(노랑)",
+      "trapWarning": "강기/전력 전환 타이밍을 놓치면 R2 150만 문턱에서 멈추므로 동기부여·엄선 하츠보시 차이 트랩 주의"
     },
     {
       "id": "sena",
@@ -235,9 +235,9 @@
       "topPIdols": ["느긋한 오후의 잠결", "푸른 꿈결", "고독한 달빛"],
       "uniqueMechanic": "2026년 12월 강화월간 핵심 대상. 전력·의욕 보정을 동시에 극대화해 R2 240만 접근 가능",
       "primasteraLegendNote": "전력 폭발 턴에 레전드 스킬을 맞춰 겹치면 평가치 효율이 급상승",
-      "bestPouch": "메달 모자(노랑)",
+      "bestPouch": "날개 로봇(노랑)",
       "altPouch": "꽃 모자(노랑)",
-      "trapWarning": "강화월간에서 일반 H.I.F 보정식과 혼동 금지. 또한 SP율 80% 초과 과투자는 가성비 저하"
+      "trapWarning": "트랩 카드(동기부여, 엄선 하츠보시 차이) 혼입 금지. SP율 80% 초과 과투자는 가성비 저하"
     },
     {
       "id": "tsubame",
@@ -252,7 +252,7 @@
       "uniqueMechanic": "강기/전력 유연 전환과 높은 기초 파라미터 성장률로 중후반 안정성 우수",
       "primasteraLegendNote": "보존 영역 활용 레전드 스킬로 턴당 기대 화력을 끌어올릴 것",
       "bestPouch": "메달 모자(노랑)",
-      "altPouch": "꽃 로봇(노랑)",
+      "altPouch": "날개 로봇(노랑)",
       "trapWarning": "SP 레슨이 한 스탯에 몰리지 않도록 수업 6회 배분을 사전 설계해야 함"
     }
   ],
@@ -261,96 +261,132 @@
       "id": "sense_focus",
       "nameKo": "센스 각광/호조",
       "plan": "센스",
-      "coreSkills": ["국민적 아이돌", "매혹의 시선", "존재감", "최고의 미소", "절호조 어필"],
+      "coreSkills": [
+        "각광",
+        "국민적 아이돌",
+        "정신통일",
+        "슈프레히콜",
+        "존재감",
+        "매혹의 시선",
+        "스포트라이트",
+        "최고의 엔터테인먼트",
+        "쿨다운의 한때",
+        "애드리브",
+        "화제 비등"
+      ],
       "customPriority": ["코스트 감소", "각광 +2 이상", "절호조 부여", "레슨 중 1회 제한 해제"],
-      "recommendedDrinks": ["특제 우롱차", "비타 드링크+", "로열 젤리", "센스 부스터"],
+      "recommendedDrinks": ["하츠보시 흑초", "특제 하츠보시 엑기스", "부스트 엑기스", "하츠보시 유청 프로테인"],
       "intervalTarget": 22
     },
     {
       "id": "logic_impression",
       "nameKo": "로직 호인상",
       "plan": "로직",
-      "coreSkills": ["반짝이는 발걸음", "설레는 예감", "오늘도 맑음", "무지개빛 도약", "러블리 윙크"],
+      "coreSkills": [
+        "똑 부러진 결정적 표정",
+        "빛나는 너에게",
+        "기적의 마법",
+        "처녀의 마음",
+        "성장통",
+        "모두가 정말 좋아",
+        "내가 스타"
+      ],
       "customPriority": ["호인상 계수 강화", "재행동 추가", "체력 소모 완화", "드로우 +1"],
-      "recommendedDrinks": ["아이돌 스파클", "비타 드링크+", "프레시 레몬", "로직 믹스"],
+      "recommendedDrinks": ["하츠보시 탕", "하츠보시 흑초", "부스트 엑기스", "쓴풀 소다"],
       "intervalTarget": 22
     },
     {
       "id": "logic_motivation",
       "nameKo": "로직 의욕",
       "plan": "로직",
-      "coreSkills": ["야망의 불꽃", "최고의 퍼포먼스", "흔들림 없는 마음", "가득 찬 기운", "기적의 한 걸음"],
+      "coreSkills": [
+        "까치발의 마법",
+        "닿아라!",
+        "데이드리밍",
+        "반짝반짝 꽃가루",
+        "두근거림이 멈추지 않아",
+        "내가 스타"
+      ],
       "customPriority": ["의욕 획득량 강화", "기운 전환율 상승", "체력 회복 추가", "피니시 배율 강화"],
-      "recommendedDrinks": ["의욕 에너지 드링크", "특제 꿀물", "로열 젤리", "프레시 레몬"],
+      "recommendedDrinks": ["특제 하츠보시 엑기스", "하츠보시 탕", "초성 스페셜 청즙 X", "파워풀 한방 드링크"],
       "intervalTarget": 22
     },
     {
       "id": "anomaly_strength",
       "nameKo": "어노말리 강기",
       "plan": "어노말리",
-      "coreSkills": ["기세 몰아치기", "정교한 호흡", "강기의 일격", "고요한 집중", "흐름 장악"],
+      "coreSkills": [
+        "엔터테이너",
+        "오버드라이브",
+        "되받아치기",
+        "아이돌이 될게요",
+        "본령 발휘",
+        "이루고 싶은 꿈",
+        "풀 스로틀",
+        "일심불란",
+        "정상으로"
+      ],
       "customPriority": ["강기 진입 보정", "온존 시 기운 회복", "드로우 순환", "전력 보조"],
-      "recommendedDrinks": ["어노말리 토닉", "특제 우롱차", "에너지 샷", "쿨 민트티"],
+      "recommendedDrinks": ["하츠보시 유청 프로테인", "파워풀 한방 드링크", "부스트 엑기스", "쓴풀 소다"],
       "intervalTarget": 22
     },
     {
       "id": "anomaly_power",
       "nameKo": "어노말리 전력",
       "plan": "어노말리",
-      "coreSkills": ["전력 해방", "폭주 스텝", "각성의 순간", "오버 드라이브", "최후의 스퍼트"],
+      "coreSkills": [
+        "날아올라라!",
+        "빛나라!",
+        "차곡차곡",
+        "본령 발휘",
+        "아이돌이 될게요",
+        "트렌드 리더"
+      ],
+      "trapSkills": ["동기부여", "엄선 하츠보시 차이"],
       "customPriority": ["전력값 +2 이상", "전력 턴 배율 강화", "보존 영역 연동", "체력 절감"],
-      "recommendedDrinks": ["전력 맥스 드링크", "에너지 샷", "로열 젤리", "어노말리 토닉"],
+      "recommendedDrinks": ["초성 스페셜 청즙 X", "파워풀 한방 드링크", "하츠보시 유청 프로테인", "부스트 엑기스"],
       "intervalTarget": 22
     }
   ],
   "supports": [
-    { "id": "sup_01", "nameKo": "반짝이는 오후의 티타임", "rarity": "SSR", "stat": "Vo", "spRate": 15, "tags": ["SP", "각광", "호조", "체력"], "stageCount": 3, "baseScore": 95, "archetypes": ["sense_focus"] },
-    { "id": "sup_02", "nameKo": "정상에서 본 경치", "rarity": "SSR", "stat": "Vo", "spRate": 14, "tags": ["SP", "전력", "화력"], "stageCount": 3, "baseScore": 96, "archetypes": ["anomaly_power", "anomaly_strength"] },
-    { "id": "sup_03", "nameKo": "달빛 아래의 독주", "rarity": "SSR", "stat": "Vo", "spRate": 12, "tags": ["SP", "의욕", "기운"], "stageCount": 3, "baseScore": 94, "archetypes": ["logic_motivation"] },
-    { "id": "sup_04", "nameKo": "한여름의 앙코르", "rarity": "SSR", "stat": "Da", "spRate": 15, "tags": ["SP", "호인상", "드로우"], "stageCount": 3, "baseScore": 95, "archetypes": ["logic_impression"] },
-    { "id": "sup_05", "nameKo": "멈추지 않는 스텝", "rarity": "SSR", "stat": "Da", "spRate": 14, "tags": ["SP", "각광", "절호조"], "stageCount": 3, "baseScore": 94, "archetypes": ["sense_focus"] },
-    { "id": "sup_06", "nameKo": "은빛 무대의 맹세", "rarity": "SSR", "stat": "Vi", "spRate": 15, "tags": ["SP", "전력", "의욕"], "stageCount": 3, "baseScore": 97, "archetypes": ["anomaly_power", "logic_motivation"] },
-    { "id": "sup_07", "nameKo": "별을 품은 리허설", "rarity": "SSR", "stat": "Vi", "spRate": 14, "tags": ["SP", "강기", "온존"], "stageCount": 3, "baseScore": 94, "archetypes": ["anomaly_strength"] },
-    { "id": "sup_08", "nameKo": "두근거리는 첫 무대", "rarity": "SSR", "stat": "Da", "spRate": 13, "tags": ["SP", "호인상", "Ppt"], "stageCount": 3, "baseScore": 93, "archetypes": ["logic_impression"] },
-    { "id": "sup_09", "nameKo": "완벽한 하모니", "rarity": "SSR", "stat": "Vo", "spRate": 13, "tags": ["SP", "각광", "삭제"], "stageCount": 3, "baseScore": 92, "archetypes": ["sense_focus"] },
-    { "id": "sup_10", "nameKo": "끝나지 않는 연습실", "rarity": "SSR", "stat": "Vi", "spRate": 14, "tags": ["SP", "체력", "의욕"], "stageCount": 3, "baseScore": 95, "archetypes": ["logic_motivation"] },
-    { "id": "sup_11", "nameKo": "찬란한 스포트라이트", "rarity": "SSR", "stat": "Da", "spRate": 15, "tags": ["SP", "강기", "전력"], "stageCount": 3, "baseScore": 95, "archetypes": ["anomaly_strength", "anomaly_power"] },
-    { "id": "sup_12", "nameKo": "부드러운 미소의 비밀", "rarity": "SSR", "stat": "Vo", "spRate": 12, "tags": ["SP", "호인상", "체력"], "stageCount": 3, "baseScore": 91, "archetypes": ["logic_impression"] },
-    { "id": "sup_13", "nameKo": "새벽녘의 질주", "rarity": "SSR", "stat": "Da", "spRate": 14, "tags": ["SP", "전력", "Ppt"], "stageCount": 3, "baseScore": 94, "archetypes": ["anomaly_power"] },
-    { "id": "sup_14", "nameKo": "황금빛 커튼콜", "rarity": "SSR", "stat": "Vi", "spRate": 15, "tags": ["SP", "각광", "화력"], "stageCount": 3, "baseScore": 95, "archetypes": ["sense_focus"] },
-    { "id": "sup_15", "nameKo": "겨울 하늘의 노래", "rarity": "SSR", "stat": "Vo", "spRate": 14, "tags": ["SP", "의욕", "드링크"], "stageCount": 3, "baseScore": 96, "archetypes": ["logic_motivation"] },
-    { "id": "sup_16", "nameKo": "흔들리지 않는 결의", "rarity": "SSR", "stat": "Vi", "spRate": 13, "tags": ["SP", "강기", "호조"], "stageCount": 3, "baseScore": 92, "archetypes": ["anomaly_strength", "sense_focus"] },
-    { "id": "sup_17", "nameKo": "학원제 대소동", "rarity": "SR", "stat": "Vo", "spRate": 11, "tags": ["SP", "각광"], "stageCount": 2, "baseScore": 84, "archetypes": ["sense_focus"] },
-    { "id": "sup_18", "nameKo": "방과 후의 댄스 배틀", "rarity": "SR", "stat": "Da", "spRate": 12, "tags": ["SP", "호인상"], "stageCount": 2, "baseScore": 85, "archetypes": ["logic_impression"] },
-    { "id": "sup_19", "nameKo": "비 오는 날의 스트레칭", "rarity": "SR", "stat": "Vi", "spRate": 11, "tags": ["SP", "의욕", "체력"], "stageCount": 2, "baseScore": 86, "archetypes": ["logic_motivation"] },
-    { "id": "sup_20", "nameKo": "깜짝 생일 파티", "rarity": "SR", "stat": "Da", "spRate": 10, "tags": ["SP", "강기"], "stageCount": 2, "baseScore": 82, "archetypes": ["anomaly_strength"] },
-    { "id": "sup_21", "nameKo": "한계 돌파 트레이닝", "rarity": "SR", "stat": "Vi", "spRate": 12, "tags": ["SP", "전력"], "stageCount": 2, "baseScore": 85, "archetypes": ["anomaly_power"] },
-    { "id": "sup_22", "nameKo": "노래방 특훈", "rarity": "SR", "stat": "Vo", "spRate": 11, "tags": ["SP", "의욕"], "stageCount": 2, "baseScore": 83, "archetypes": ["logic_motivation"] },
-    { "id": "sup_23", "nameKo": "반짝이는 의상 피팅", "rarity": "SR", "stat": "Da", "spRate": 10, "tags": ["SP", "각광", "Ppt"], "stageCount": 2, "baseScore": 82, "archetypes": ["sense_focus"] },
-    { "id": "sup_24", "nameKo": "고요한 도서관의 약속", "rarity": "SR", "stat": "Vi", "spRate": 11, "tags": ["SP", "호인상"], "stageCount": 2, "baseScore": 83, "archetypes": ["logic_impression"] },
-    { "id": "sup_25", "nameKo": "옥상에서의 호흡법", "rarity": "SR", "stat": "Vo", "spRate": 10, "tags": ["SP", "강기", "온존"], "stageCount": 2, "baseScore": 83, "archetypes": ["anomaly_strength"] },
-    { "id": "sup_26", "nameKo": "밤샘 안무 체크", "rarity": "SR", "stat": "Da", "spRate": 11, "tags": ["SP", "전력", "체력"], "stageCount": 2, "baseScore": 84, "archetypes": ["anomaly_power"] },
-    { "id": "sup_27", "nameKo": "스튜디오의 열기", "rarity": "SSR", "stat": "Da", "spRate": 14, "tags": ["SP", "의욕", "드링크"], "stageCount": 3, "baseScore": 95, "archetypes": ["logic_motivation"] },
-    { "id": "sup_28", "nameKo": "찬란한 1등의 눈물", "rarity": "SSR", "stat": "Vo", "spRate": 14, "tags": ["SP", "전력", "드로우"], "stageCount": 3, "baseScore": 94, "archetypes": ["anomaly_power"] },
-    { "id": "sup_29", "nameKo": "달콤한 휴식의 시간", "rarity": "SR", "stat": "Vi", "spRate": 10, "tags": ["SP", "체력", "Ppt"], "stageCount": 2, "baseScore": 81, "archetypes": ["sense_focus", "logic_impression"] },
-    { "id": "sup_30", "nameKo": "불꽃 같은 라이벌", "rarity": "SSR", "stat": "Vo", "spRate": 15, "tags": ["SP", "강기", "화력"], "stageCount": 3, "baseScore": 93, "archetypes": ["anomaly_strength"] },
-    { "id": "sup_31", "nameKo": "꿈을 잇는 멜로디", "rarity": "SSR", "stat": "Da", "spRate": 13, "tags": ["SP", "호인상", "체력"], "stageCount": 3, "baseScore": 92, "archetypes": ["logic_impression"] },
-    { "id": "sup_32", "nameKo": "푸른 하늘의 맹세", "rarity": "SSR", "stat": "Vi", "spRate": 14, "tags": ["SP", "각광", "호조"], "stageCount": 3, "baseScore": 94, "archetypes": ["sense_focus"] }
+    { "id": "sup_01", "nameKo": "이제 곧 본방이네요", "rarity": "SSR", "stat": "Vo", "spRate": 15, "tags": ["SP", "각광", "호조"], "stageCount": 3, "baseScore": 95, "archetypes": ["sense_focus"] },
+    { "id": "sup_02", "nameKo": "언제까지나 계속되면 좋을 텐데", "rarity": "SSR", "stat": "Vo", "spRate": 14, "tags": ["SP", "의욕", "체력"], "stageCount": 3, "baseScore": 96, "archetypes": ["logic_motivation"] },
+    { "id": "sup_03", "nameKo": "폭신폭신하고 두근두근", "rarity": "SSR", "stat": "Da", "spRate": 15, "tags": ["SP", "호인상", "의욕"], "stageCount": 3, "baseScore": 95, "archetypes": ["logic_impression", "logic_motivation"] },
+    { "id": "sup_04", "nameKo": "우리도 성장해 나갈 거야!", "rarity": "SSR", "stat": "Vi", "spRate": 14, "tags": ["SP", "전력", "의욕"], "stageCount": 3, "baseScore": 96, "archetypes": ["anomaly_power", "logic_motivation"] },
+    { "id": "sup_05", "nameKo": "귀엽고 귀여워서 귀여워!", "rarity": "SSR", "stat": "Da", "spRate": 15, "tags": ["SP", "호인상", "드로우"], "stageCount": 3, "baseScore": 95, "archetypes": ["logic_impression"] },
+    { "id": "sup_06", "nameKo": "둘이라면 금방이네", "rarity": "SSR", "stat": "Vi", "spRate": 14, "tags": ["SP", "각광", "화력"], "stageCount": 3, "baseScore": 94, "archetypes": ["sense_focus"] },
+    { "id": "sup_07", "nameKo": "지금은 일부러 등을 돌리고", "rarity": "SSR", "stat": "Vo", "spRate": 14, "tags": ["SP", "강기", "전력"], "stageCount": 3, "baseScore": 95, "archetypes": ["anomaly_strength", "anomaly_power"] },
+    { "id": "sup_08", "nameKo": "절대 따라잡아 보이겠어!", "rarity": "SSR", "stat": "Da", "spRate": 15, "tags": ["SP", "전력", "화력"], "stageCount": 3, "baseScore": 96, "archetypes": ["anomaly_power"] },
+    { "id": "sup_09", "nameKo": "내 눈에 틀림은 없다", "rarity": "SSR", "stat": "Vi", "spRate": 13, "tags": ["SP", "각광", "절호조"], "stageCount": 3, "baseScore": 93, "archetypes": ["sense_focus"] },
+    { "id": "sup_10", "nameKo": "저쪽도 가고 싶어요!", "rarity": "SSR", "stat": "Da", "spRate": 14, "tags": ["SP", "의욕", "드링크"], "stageCount": 3, "baseScore": 94, "archetypes": ["logic_motivation"] },
+    { "id": "sup_11", "nameKo": "분위기 띄우자!", "rarity": "SSR", "stat": "Da", "spRate": 13, "tags": ["SP", "강기", "온존"], "stageCount": 3, "baseScore": 93, "archetypes": ["anomaly_strength"] },
+    { "id": "sup_12", "nameKo": "맛있는 얼굴, 잘 먹겠습니다~!", "rarity": "SSR", "stat": "Vi", "spRate": 14, "tags": ["SP", "의욕", "체력"], "stageCount": 3, "baseScore": 95, "archetypes": ["logic_motivation"] },
+    { "id": "sup_13", "nameKo": "쿨다운이 중요해!", "rarity": "SSR", "stat": "Vo", "spRate": 14, "tags": ["SP", "각광", "체력"], "stageCount": 3, "baseScore": 94, "archetypes": ["sense_focus"] },
+    { "id": "sup_14", "nameKo": "츠키무라 테마리, 흥미롭네", "rarity": "SSR", "stat": "Vo", "spRate": 15, "tags": ["SP", "강기", "전력"], "stageCount": 3, "baseScore": 96, "archetypes": ["anomaly_strength", "anomaly_power"] },
+    { "id": "sup_15", "nameKo": "마치 왕자님 같은", "rarity": "SSR", "stat": "Vi", "spRate": 14, "tags": ["SP", "호인상", "각광"], "stageCount": 3, "baseScore": 93, "archetypes": ["logic_impression", "sense_focus"] },
+    { "id": "sup_16", "nameKo": "새로운 도전의 성공이에요!", "rarity": "SSR", "stat": "Vo", "spRate": 13, "tags": ["SP", "호인상", "Ppt"], "stageCount": 3, "baseScore": 93, "archetypes": ["logic_impression"] },
+    { "id": "sup_17", "nameKo": "인터뷰 부탁드립니다", "rarity": "SR", "stat": "Da", "spRate": 11, "tags": ["SP", "호인상"], "stageCount": 2, "baseScore": 85, "archetypes": ["logic_impression"] },
+    { "id": "sup_18", "nameKo": "혼잣말이에요", "rarity": "SR", "stat": "Vo", "spRate": 12, "tags": ["SP", "의욕"], "stageCount": 2, "baseScore": 86, "archetypes": ["logic_motivation"] },
+    { "id": "sup_19", "nameKo": "어라, 왜 이런 곳에!?", "rarity": "SR", "stat": "Vi", "spRate": 11, "tags": ["SP", "전력"], "stageCount": 2, "baseScore": 85, "archetypes": ["anomaly_power"] },
+    { "id": "sup_20", "nameKo": "잘 해냈구나, 쿠라모토.", "rarity": "SR", "stat": "Da", "spRate": 11, "tags": ["SP", "강기"], "stageCount": 2, "baseScore": 84, "archetypes": ["anomaly_strength"] },
+    { "id": "sup_21", "nameKo": "뭘 하고 있는 걸까,", "rarity": "SR", "stat": "Vi", "spRate": 11, "tags": ["SP", "각광"], "stageCount": 2, "baseScore": 84, "archetypes": ["sense_focus"] },
+    { "id": "sup_22", "nameKo": "자, 같이 들자♪", "rarity": "SR", "stat": "Vo", "spRate": 12, "tags": ["SP", "의욕", "드링크"], "stageCount": 2, "baseScore": 86, "archetypes": ["logic_motivation"] }
   ],
   "pouches": [
     { "id": "flower_robot_yellow", "nameKo": "꽃 로봇(노랑)", "effectKo": "센스/밸런스 안정형, Ppt/호조 및 상담소 운영 최적화" },
     { "id": "flower_hat_yellow", "nameKo": "꽃 모자(노랑)", "effectKo": "로직/의욕·호인상 특화, 드링크 50% 할인 및 체력 유지 우수" },
-    { "id": "medal_hat_yellow", "nameKo": "메달 모자(노랑)", "effectKo": "어노말리/돌출형 특화, 고배율 드링크 확보 및 R2 폭발력 극대화" }
+    { "id": "medal_hat_yellow", "nameKo": "메달 모자(노랑)", "effectKo": "어노말리/강기 특화, 고배율 드링크 확보 및 R2 폭발력 극대화" },
+    { "id": "wing_robot_yellow", "nameKo": "날개 로봇(노랑)", "effectKo": "전력/기동성 특화, 턴 순환 및 결선 고점 돌파 최적화" }
   ],
   "drinks": [
-    { "id": "drink_01", "nameKo": "특제 우롱차", "basePrice": 120, "tags": ["센스", "각광", "드로우"] },
-    { "id": "drink_02", "nameKo": "비타 드링크+", "basePrice": 100, "tags": ["체력", "공통"] },
-    { "id": "drink_03", "nameKo": "로열 젤리", "basePrice": 160, "tags": ["공통", "화력", "핵심"] },
-    { "id": "drink_04", "nameKo": "의욕 에너지 드링크", "basePrice": 140, "tags": ["의욕", "로직"] },
-    { "id": "drink_05", "nameKo": "전력 맥스 드링크", "basePrice": 140, "tags": ["전력", "어노말리"] },
-    { "id": "drink_06", "nameKo": "아이돌 스파클", "basePrice": 130, "tags": ["호인상", "로직"] },
-    { "id": "drink_07", "nameKo": "어노말리 토닉", "basePrice": 130, "tags": ["강기", "전력", "어노말리"] },
-    { "id": "drink_08", "nameKo": "에너지 샷", "basePrice": 150, "tags": ["전력", "강기", "화력"] }
+    { "id": "drink_01", "nameKo": "하츠보시 흑초", "basePrice": 120, "tags": ["센스", "로직", "각광"] },
+    { "id": "drink_02", "nameKo": "특제 하츠보시 엑기스", "basePrice": 140, "tags": ["센스", "의욕", "핵심"] },
+    { "id": "drink_03", "nameKo": "하츠보시 탕", "basePrice": 130, "tags": ["로직", "호인상", "의욕"] },
+    { "id": "drink_04", "nameKo": "부스트 엑기스", "basePrice": 140, "tags": ["공통", "화력"] },
+    { "id": "drink_05", "nameKo": "쓴풀 소다", "basePrice": 110, "tags": ["호인상", "강기"] },
+    { "id": "drink_06", "nameKo": "하츠보시 유청 프로테인", "basePrice": 130, "tags": ["센스", "어노말리"] },
+    { "id": "drink_07", "nameKo": "초성 스페셜 청즙 X", "basePrice": 160, "tags": ["의욕", "전력", "핵심"] },
+    { "id": "drink_08", "nameKo": "파워풀 한방 드링크", "basePrice": 150, "tags": ["의욕", "강기", "전력"] }
   ],
   "ocrAliases": {
     "idols": {
@@ -395,19 +431,20 @@
       "全力": "전력"
     },
     "drinks": {
-      "特製烏龍茶": "특제 우롱차",
-      "ビタドリンク": "비타 드링크+",
-      "ローヤルゼリー": "로열 젤리",
-      "やる気ドリンク": "의욕 에너지 드링크",
-      "全力ドリンク": "전력 맥스 드링크",
-      "アイドルスパークル": "아이돌 스파클",
-      "アノマリートニック": "어노말리 토닉",
-      "エナジーショット": "에너지 샷"
+      "初星黒酢": "하츠보시 흑초",
+      "特製初星エキス": "특제 하츠보시 엑기스",
+      "初星湯": "하츠보시 탕",
+      "ブーストエキス": "부스트 엑기스",
+      "センブリソーダ": "쓴풀 소다",
+      "初星ホエイプロテイン": "하츠보시 유청 프로테인",
+      "初星スペシャル青汁X": "초성 스페셜 청즙 X",
+      "パワフル漢方ドリンク": "파워풀 한방 드링크"
     },
     "pouches": {
       "花ロボット": "꽃 로봇(노랑)",
       "花帽子": "꽃 모자(노랑)",
-      "メダル帽子": "메달 모자(노랑)"
+      "メダル帽子": "메달 모자(노랑)",
+      "羽ロボット": "날개 로봇(노랑)"
     },
     "shopKeywords": {
       "SALE": "SALE",

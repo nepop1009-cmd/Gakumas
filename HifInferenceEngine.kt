@@ -92,29 +92,25 @@ object HifInferenceEngine {
             r2Eval = r2Eval,
             normalEval = normalEval,
             finalEval = finalEval,
-            rankLabel = resolveRank(finalEval, mode)
+            rankLabel = resolveRank(finalEval)
         )
     }
 
-    private fun resolveRank(eval: Int, mode: HifMode): String {
-        return if (mode == HifMode.DEC_2026_REINFORCEMENT) {
-            when {
-                eval >= 35_000 -> "S5"
-                eval >= 33_000 -> "S4+"
-                eval >= 31_000 -> "S4"
-                eval >= 29_000 -> "S3+"
-                eval >= 27_000 -> "S3"
-                else -> "S2 이하"
-            }
-        } else {
-            when {
-                eval >= 28_000 -> "SS+"
-                eval >= 25_000 -> "SS"
-                eval >= 22_000 -> "S+"
-                eval >= 18_500 -> "S"
-                eval >= 15_000 -> "A+"
-                else -> "A 이하"
-            }
+    /**
+     * Exact real H.I.F rank thresholds.
+     */
+    fun resolveRank(eval: Int): String {
+        return when {
+            eval >= 35_000 -> "S5"
+            eval >= 30_000 -> "S4+"
+            eval >= 26_000 -> "S4"
+            eval >= 23_000 -> "SSS+"
+            eval >= 20_000 -> "SSS"
+            eval >= 18_000 -> "SS+"
+            eval >= 16_000 -> "SS"
+            eval >= 14_500 -> "S+"
+            eval >= 13_000 -> "S"
+            else -> "A+ 이하"
         }
     }
 
@@ -170,22 +166,13 @@ object HifInferenceEngine {
 
     /**
      * Probability that all 8 public lessons hit SP, given support-card SP rate (excluding base 10% + bonus 5%).
-     * Matches reference curve:
-     * - support 80% -> total 95%? Wait: prompt explicitly specifies:
-     *   "SP rate curve (excluding bonus, from support cards): 80% (~43% all-8-SP), 85% (~66%), 90%+ (~100%)"
-     * We model the exact effective single-lesson probability matching those checkpoints.
+     * Checkpoints: 80% (~43% all-8-SP), 85% (~66%), 90%+ (~100%).
      */
     fun allEightSpProbabilityPct(supportSpRatePct: Int): Double {
         return when {
             supportSpRatePct >= 90 -> 100.0
-            supportSpRatePct >= 85 -> {
-                // Linear interpolation between 85% (66%) and 90% (100%)
-                66.0 + (supportSpRatePct - 85) * (34.0 / 5.0)
-            }
-            supportSpRatePct >= 80 -> {
-                // Linear interpolation between 80% (43%) and 85% (66%)
-                43.0 + (supportSpRatePct - 80) * (23.0 / 5.0)
-            }
+            supportSpRatePct >= 85 -> 66.0 + (supportSpRatePct - 85) * (34.0 / 5.0)
+            supportSpRatePct >= 80 -> 43.0 + (supportSpRatePct - 80) * (23.0 / 5.0)
             else -> {
                 val p = ((supportSpRatePct + BASE_SP_RATE_PCT + HIF_BONUS_SP_RATE_PCT) / 100.0).coerceIn(0.15, 0.90)
                 (p.pow(8) * 100.0).coerceIn(1.0, 42.9)
@@ -210,7 +197,6 @@ object HifInferenceEngine {
         val (mainTotal, subTotal, classTotal) = calculateSkeletonGains()
         val capPerStat = state.phase.statCap
 
-        // Event chain completion probabilities
         val ssrCount = supports.count { it.rarity == "SSR" }
         val srCount = supports.count { it.rarity == "SR" }
         val ssrStageProb = 0.72 // 3-stage full chain expectation factor
@@ -220,7 +206,6 @@ object HifInferenceEngine {
             (state.da.coerceAtMost(capPerStat)) +
             (state.vi.coerceAtMost(capPerStat))
 
-        // Remaining skeleton gain scaled by progress
         val remainingSpLessons = (TOTAL_PUBLIC_LESSONS - state.spPublicLessonsDone).coerceAtLeast(0)
         val remainingClasses = (CLASS_GAINS.size - state.classesDone).coerceAtLeast(0)
         val progressRatio = remainingSpLessons.toDouble() / TOTAL_PUBLIC_LESSONS.toDouble()
@@ -265,26 +250,23 @@ object HifInferenceEngine {
     }
 
     /**
-     * Infers optimal deck, pouch, drinks, and lesson concentration for the selected idol + mode.
+     * Infers optimal deck, pouch, drinks, and lesson concentration for the selected idol + archetype.
+     * Strictly respects the user-selected archetype dropdown (never silently overrides it).
      */
     fun inferDeck(db: HifDatabase, state: RunState): DeckRecommendation {
         val idol = db.idols.find { it.id == state.idolId } ?: db.idols.first()
-        val targetArchId = when {
-            state.mode == HifMode.DEC_2026_REINFORCEMENT && idol.id == "lilja" -> "logic_motivation"
-            state.mode == HifMode.DEC_2026_REINFORCEMENT && idol.id == "misuzu" -> "anomaly_power"
-            else -> state.archetypeId.ifBlank { idol.defaultArchetypeId }
-        }
+        val targetArchId = state.archetypeId.ifBlank { idol.defaultArchetypeId }
         val archetype = db.archetypes.find { it.id == targetArchId } ?: db.archetypes.first()
 
         val scoredSupports = db.supports.sortedByDescending { card ->
             var score = card.baseScore
-            if (card.archetypes.contains(archetype.id)) score += 18
+            if (card.archetypes.contains(archetype.id)) score += 30
             if (card.stat == idol.primaryStat) score += 10
             if (card.stat == idol.secondaryStat) score += 5
             if (state.mode == HifMode.DEC_2026_REINFORCEMENT &&
                 (card.tags.contains("의욕") || card.tags.contains("전력"))
             ) {
-                score += 15
+                score += 6
             }
             score
         }.take(6)
@@ -355,9 +337,9 @@ object HifInferenceEngine {
                 lines += "${deck.idol.primaryStat.labelKo} 공개레슨 우선 선택 (완료 ${state.spPublicLessonsDone}/$TOTAL_PUBLIC_LESSONS)"
                 lines += "비주력 2스탯은 고정 수업 6회(120·120·150·150·180·180)로 보충"
                 if (state.mode == HifMode.DEC_2026_REINFORCEMENT) {
-                    lines += "강화월간 보정: 의욕/전력 스킬·드링크 가중치 최우선 선택"
+                    lines += "강화월간 보정: ${deck.archetype.nameKo} 기준 의욕/전력 시너지 우선"
                 } else {
-                    lines += "핵심 스킬 확보: ${deck.coreSkills.take(2).joinToString(", ")}"
+                    lines += "핵심 스킬 확보: ${deck.coreSkills.take(3).joinToString(", ")}"
                 }
             }
         }
