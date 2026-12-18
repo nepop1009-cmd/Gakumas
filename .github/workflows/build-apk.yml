@@ -34,4 +34,4 @@ jobs:
           move_if_root "HifInferenceEngine.kt" "app/src/main/java/com/gakumas/hifoverlay/HifInferenceEngine.kt"
           move_if_root "HifModels.kt" "app/src/main/java/com/gakumas/hifoverlay/HifModels.kt"
           move_if_root "MainActivity.kt" "app/src/main/java/com/gakumas/hifoverlay/MainActivity.kt"
-          move_
+          move_if_root "OcrAnalyzer.kt"
