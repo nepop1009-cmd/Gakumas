@@ -1,0 +1,241 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content">
+
+    <!-- Collapsed Draggable Floating Bubble -->
+    <TextView
+        android:id="@+id/tvBubble"
+        android:layout_width="54dp"
+        android:layout_height="54dp"
+        android:background="@drawable/bg_overlay_bubble"
+        android:gravity="center"
+        android:text="HIF"
+        android:textColor="@color/bg_dark"
+        android:textSize="13sp"
+        android:textStyle="bold" />
+
+    <!-- Expanded Translucent Recommendation Card -->
+    <LinearLayout
+        android:id="@+id/layoutCard"
+        android:layout_width="310dp"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_overlay_card"
+        android:orientation="vertical"
+        android:padding="12dp"
+        android:visibility="gone">
+
+        <!-- Header -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/tvHeader"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="H.I.F 추천"
+                android:textColor="@color/accent"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+
+            <Button
+                android:id="@+id/btnModeToggle"
+                android:layout_width="wrap_content"
+                android:layout_height="30dp"
+                android:minWidth="0dp"
+                android:paddingHorizontal="8dp"
+                android:paddingVertical="0dp"
+                android:text="일반"
+                android:textSize="10sp" />
+
+            <Button
+                android:id="@+id/btnCollapse"
+                android:layout_width="34dp"
+                android:layout_height="30dp"
+                android:layout_marginStart="4dp"
+                android:minWidth="0dp"
+                android:padding="0dp"
+                android:text="–"
+                android:textSize="13sp" />
+        </LinearLayout>
+
+        <!-- Recommendation Title & Badge -->
+        <TextView
+            android:id="@+id/tvRecTitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:text="[추천] SP 공개레슨 집중"
+            android:textColor="@color/text_primary"
+            android:textSize="13sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tvRecBody"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:lineSpacingExtra="2dp"
+            android:text="가이드 내용"
+            android:textColor="@color/text_secondary"
+            android:textSize="11sp" />
+
+        <TextView
+            android:id="@+id/tvProjection"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:background="#263B82F6"
+            android:padding="6dp"
+            android:text="평균 / 상방 평가치"
+            android:textColor="@color/text_primary"
+            android:textSize="11sp" />
+
+        <TextView
+            android:id="@+id/tvWarnings"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:textColor="#FCA5A5"
+            android:textSize="10sp"
+            android:visibility="gone" />
+
+        <!-- One-tap quick manual controls -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/btnDayMinus"
+                android:layout_width="0dp"
+                android:layout_height="32dp"
+                android:layout_weight="1"
+                android:padding="0dp"
+                android:text="일-1"
+                android:textSize="10sp" />
+
+            <Button
+                android:id="@+id/btnDayPlus"
+                android:layout_width="0dp"
+                android:layout_height="32dp"
+                android:layout_marginStart="4dp"
+                android:layout_weight="1"
+                android:padding="0dp"
+                android:text="일+1"
+                android:textSize="10sp" />
+
+            <Button
+                android:id="@+id/btnSpDone"
+                android:layout_width="0dp"
+                android:layout_height="32dp"
+                android:layout_marginStart="4dp"
+                android:layout_weight="1.2"
+                android:padding="0dp"
+                android:text="SP+1"
+                android:textSize="10sp" />
+
+            <Button
+                android:id="@+id/btnPhaseToggle"
+                android:layout_width="0dp"
+                android:layout_height="32dp"
+                android:layout_marginStart="4dp"
+                android:layout_weight="1.2"
+                android:padding="0dp"
+                android:text="선발/결선"
+                android:textSize="10sp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/btnStamMinus"
+                android:layout_width="0dp"
+                android:layout_height="32dp"
+                android:layout_weight="1"
+                android:padding="0dp"
+                android:text="체력-10"
+                android:textSize="10sp" />
+
+            <Button
+                android:id="@+id/btnStamPlus"
+                android:layout_width="0dp"
+                android:layout_height="32dp"
+                android:layout_marginStart="4dp"
+                android:layout_weight="1"
+                android:padding="0dp"
+                android:text="체력+15"
+                android:textSize="10sp" />
+
+            <Button
+                android:id="@+id/btnPptPlus"
+                android:layout_width="0dp"
+                android:layout_height="32dp"
+                android:layout_marginStart="4dp"
+                android:layout_weight="1"
+                android:padding="0dp"
+                android:text="Ppt+50"
+                android:textSize="10sp" />
+
+            <Button
+                android:id="@+id/btnDeckMinus"
+                android:layout_width="0dp"
+                android:layout_height="32dp"
+                android:layout_marginStart="4dp"
+                android:layout_weight="1"
+                android:padding="0dp"
+                android:text="삭제-1"
+                android:textSize="10sp" />
+        </LinearLayout>
+
+        <!-- OCR Action Bar -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/btnOcrScan"
+                android:layout_width="0dp"
+                android:layout_height="34dp"
+                android:layout_weight="1.8"
+                android:backgroundTint="@color/accent"
+                android:padding="0dp"
+                android:text="화면 OCR 스캔"
+                android:textColor="@color/bg_dark"
+                android:textSize="11sp"
+                android:textStyle="bold" />
+
+            <Button
+                android:id="@+id/btnCloseService"
+                android:layout_width="0dp"
+                android:layout_height="34dp"
+                android:layout_marginStart="6dp"
+                android:layout_weight="1"
+                android:backgroundTint="#475569"
+                android:padding="0dp"
+                android:text="종료"
+                android:textColor="@color/text_primary"
+                android:textSize="11sp" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/tvOcrStatus"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="OCR 상태: 수동 입력 대기 중"
+            android:textColor="@color/text_secondary"
+            android:textSize="10sp" />
+    </LinearLayout>
+</FrameLayout>
