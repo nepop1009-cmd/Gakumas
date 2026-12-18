@@ -15,6 +15,117 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Organize flat mobile uploads into Android structure
+        run: |
+          mkdir -p app/src/main/java/com/gakumas/hifoverlay
+          mkdir -p app/src/test/java/com/gakumas/hifoverlay
+          mkdir -p app/src/main/assets
+          mkdir -p app/src/main/res/layout
+          mkdir -p app/src/main/res/drawable
+          mkdir -p app/src/main/res/values
+          mkdir -p app/src/main/res/mipmap-anydpi-v26
+
+          move_if_root() {
+            if [ -f "$1" ]; then mv -f "$1" "$2"; fi
+          }
+
+          move_if_root "AndroidManifest.xml" "app/src/main/AndroidManifest.xml"
+          move_if_root "HifDatabaseRepository.kt" "app/src/main/java/com/gakumas/hifoverlay/HifDatabaseRepository.kt"
+          move_if_root "HifInferenceEngine.kt" "app/src/main/java/com/gakumas/hifoverlay/HifInferenceEngine.kt"
+          move_if_root "HifModels.kt" "app/src/main/java/com/gakumas/hifoverlay/HifModels.kt"
+          move_if_root "MainActivity.kt" "app/src/main/java/com/gakumas/hifoverlay/MainActivity.kt"
+          move_if_root "OcrAnalyzer.kt" "app/src/main/java/com/gakumas/hifoverlay/OcrAnalyzer.kt"
+          move_if_root "OverlayService.kt" "app/src/main/java/com/gakumas/hifoverlay/OverlayService.kt"
+          move_if_root "ScreenCaptureManager.kt" "app/src/main/java/com/gakumas/hifoverlay/ScreenCaptureManager.kt"
+          move_if_root "HifInferenceEngineTest.kt" "app/src/test/java/com/gakumas/hifoverlay/HifInferenceEngineTest.kt"
+          move_if_root "hif_db.json" "app/src/main/assets/hif_db.json"
+          move_if_root "activity_main.xml" "app/src/main/res/layout/activity_main.xml"
+          move_if_root "overlay_panel.xml" "app/src/main/res/layout/overlay_panel.xml"
+          move_if_root "bg_overlay_bubble.xml" "app/src/main/res/drawable/bg_overlay_bubble.xml"
+          move_if_root "bg_overlay_card.xml" "app/src/main/res/drawable/bg_overlay_card.xml"
+          move_if_root "ic_launcher_foreground.xml" "app/src/main/res/drawable/ic_launcher_foreground.xml"
+          move_if_root "colors.xml" "app/src/main/res/values/colors.xml"
+          move_if_root "strings.xml" "app/src/main/res/values/strings.xml"
+          move_if_root "themes.xml" "app/src/main/res/values/themes.xml"
+          move_if_root "ic_launcher.xml" "app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml"
+          move_if_root "proguard-rules.pro" "app/proguard-rules.pro"
+
+          cat << 'EOF' > build.gradle.kts
+          plugins {
+              id("com.android.application") version "8.5.2" apply false
+              id("org.jetbrains.kotlin.android") version "1.9.24" apply false
+          }
+          EOF
+
+          cat << 'EOF' > app/build.gradle.kts
+          plugins {
+              id("com.android.application")
+              id("org.jetbrains.kotlin.android")
+          }
+
+          android {
+              namespace = "com.gakumas.hifoverlay"
+              compileSdk = 34
+
+              defaultConfig {
+                  applicationId = "com.gakumas.hifoverlay"
+                  minSdk = 26
+                  targetSdk = 34
+                  versionCode = 1
+                  versionName = "1.0.0"
+
+                  testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+              }
+
+              buildTypes {
+                  release {
+                      isMinifyEnabled = false
+                      proguardFiles(
+                          getDefaultProguardFile("proguard-android-optimize.txt"),
+                          "proguard-rules.pro"
+                      )
+                  }
+                  debug {
+                      applicationIdSuffix = ".debug"
+                      versionNameSuffix = "-debug"
+                  }
+              }
+
+              compileOptions {
+                  sourceCompatibility = JavaVersion.VERSION_17
+                  targetCompatibility = JavaVersion.VERSION_17
+              }
+
+              kotlinOptions {
+                  jvmTarget = "17"
+              }
+
+              buildFeatures {
+                  viewBinding = true
+              }
+
+              packaging {
+                  resources {
+                      excludes += "/META-INF/{AL2.0,LGPL2.1}"
+                  }
+              }
+          }
+
+          dependencies {
+              implementation("androidx.core:core-ktx:1.13.1")
+              implementation("androidx.appcompat:appcompat:1.7.0")
+              implementation("com.google.android.material:material:1.12.0")
+              implementation("androidx.constraintlayout:constraintlayout:2.1.4")
+              implementation("androidx.lifecycle:lifecycle-runtime-ktx:2.8.4")
+              implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.8.1")
+
+              implementation("com.google.mlkit:text-recognition-japanese:16.0.1")
+              implementation("com.google.mlkit:text-recognition:16.0.1")
+
+              testImplementation("junit:junit:4.13.2")
+          }
+          EOF
+
       - name: Set up JDK 17
         uses: actions/setup-java@v4
         with:
@@ -25,10 +136,6 @@ jobs:
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.7'
-
-      - name: Grant execute permission for gradlew (if present)
-        run: |
-          if [ -f ./gradlew ]; then chmod +x ./gradlew; fi
 
       - name: Build Debug APK
         run: gradle assembleDebug --stacktrace --no-daemon
